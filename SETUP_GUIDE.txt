@@ -1,0 +1,346 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║          J.A.R.V.I.S.  GPU Elite Edition  v3.0  —  Setup Guide             ║
+║                  From zero to talking AI  —  step by step                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+  Other laptop requirements: Windows 10/11, Python 3.11.x already installed
+  Time needed: ~15 minutes (mostly downloading packages)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 1 — TRANSFER THE FOLDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ Option A — USB drive (fastest):
+   1. Plug USB into THIS laptop
+   2. Copy the entire  Jarvis-TestBuild  folder onto the USB
+   3. Plug USB into the other laptop
+   4. Paste  Jarvis-TestBuild  somewhere easy, e.g.:
+        C:\Users\YourName\Jarvis-TestBuild
+
+ Option B — Zip and email / Google Drive / OneDrive:
+   1. Right-click  Jarvis-TestBuild  → Send to → Compressed (zipped) folder
+   2. Upload to Google Drive / OneDrive / email it to yourself
+   3. On the other laptop: download and extract to  C:\Users\YourName\Jarvis-TestBuild
+
+ ✔  You should now have the folder on the other laptop with all these files:
+      Jarvis-TestBuild\
+        ├── main_tray.py      ← recommended launcher
+        ├── main_gui.py       ← Iron Man HUD launcher
+        ├── main.py           ← terminal launcher
+        ├── install.bat       ← does all the setup
+        ├── .env.example      ← your settings template
+        ├── requirements.txt
+        ├── config.py
+        ├── jarvis\           ← all the AI logic
+        └── gui\              ← Iron Man HUD
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 2 — GET YOUR FREE GROQ API KEY  (takes 2 minutes, no card needed)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ This is the ONLY key you must have. Everything else is optional.
+
+   1. Go to:  https://console.groq.com
+   2. Sign up (Google login works instantly)
+   3. Click  "API Keys"  in the left sidebar
+   4. Click  "Create API Key"
+   5. Copy the key — it looks like:  gsk_abc123...xyz
+
+ Keep it handy — you'll paste it in Step 4.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 3 — OPEN COMMAND PROMPT IN THE JARVIS FOLDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ Method A (easiest):
+   1. Open the  Jarvis-TestBuild  folder in Windows Explorer
+   2. Click the address bar at the top (where it shows the path)
+   3. Type:  cmd
+   4. Press Enter  ← a black CMD window opens already in the right folder
+
+ Method B:
+   1. Press  Windows + R
+   2. Type:  cmd  → press Enter
+   3. Type this command (replace with your actual path):
+        cd C:\Users\YourName\Jarvis-TestBuild
+   4. Press Enter
+
+ ✔  You should see something like:
+      C:\Users\YourName\Jarvis-TestBuild>
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 4 — SET UP YOUR .ENV FILE  (your personal settings)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ In the same CMD window, type:
+
+   copy .env.example .env
+
+ Press Enter. Now open the .env file:
+
+   notepad .env
+
+ Inside Notepad, find this line:
+
+   GROQ_API_KEY=
+
+ Change it to (paste your key from Step 2):
+
+   GROQ_API_KEY=gsk_abc123...xyz
+
+ OPTIONAL extras you can fill in now or later:
+ ┌─────────────────────────────────────────────────────────────────────────┐
+ │  USER_NAME=sir          ← how Jarvis addresses you (e.g. your name)    │
+ │  WAKE_WORD=jarvis       ← the word that wakes him up                   │
+ │  EMAIL_ADDRESS=         ← your Gmail address (for email features)      │
+ │  EMAIL_APP_PASSWORD=    ← Gmail App Password (not your login password) │
+ │  SPOTIFY_CLIENT_ID=     ← for "Jarvis, play music" commands            │
+ │  CALENDAR_ICS_URL=      ← your Google Calendar ICS link                │
+ └─────────────────────────────────────────────────────────────────────────┘
+
+ Save and close Notepad (Ctrl+S, then close).
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ IMPORTANT NOTE — COMMANDS THAT COULD NOT RUN ON THE OFFICE LAPTOP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ While building JARVIS on the office laptop, several pip install commands
+ failed because Python is not installed there. These commands MUST be run
+ on YOUR laptop (the one with Python 3.11) to unlock those features.
+
+ These are the exact commands. Run them in CMD inside the Jarvis-TestBuild
+ folder after the main install is done:
+
+ ┌─────────────────────────────────────────────────────────────────────────┐
+ │                                                                         │
+ │  pip install feedparser pynvml deep-translator sympy send2trash         │
+ │                                                                         │
+ │  What each one unlocks:                                                 │
+ │    feedparser      → News headlines (BBC/Reuters/Al Jazeera etc.)       │
+ │    pynvml          → GPU temperature and load monitoring                │
+ │    deep-translator → Translate to 100+ languages (free, no API key)    │
+ │    sympy           → Advanced calculator (solve, derivatives, integrals)│
+ │    send2trash      → Safe file delete (moves to Recycle Bin)           │
+ │                                                                         │
+ │  Also run this to unlock browser automation:                            │
+ │    pip install playwright pymupdf python-docx                           │
+ │    python -m playwright install chromium                                │
+ │                                                                         │
+ │  Also run this to unlock knowledge base (document Q&A):                │
+ │    pip install chromadb                                                 │
+ │                                                                         │
+ │  Also run this to unlock Spotify and calendar:                          │
+ │    pip install spotipy icalendar cryptography pyperclip                 │
+ │                                                                         │
+ │  Also run this to unlock system tray mode:                              │
+ │    pip install pystray                                                  │
+ │                                                                         │
+ └─────────────────────────────────────────────────────────────────────────┘
+
+ NOTE: These are ALREADY included inside install.bat — so if you run
+ install.bat in Step 5, they will all run automatically. This section
+ is here so you know exactly which commands unlock which features,
+ in case install.bat is blocked or a specific package fails.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 5 — INSTALL ALL PACKAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ You have two options. Try Option A first. If it doesn't work, use Option B.
+
+ ┌─────────────────────────────────────────────────────────────────────────┐
+ │  OPTION A — One-click installer (runs everything automatically)        │
+ │                                                                         │
+ │  In CMD, type:                                                          │
+ │    install.bat                                                          │
+ │                                                                         │
+ │  ⏱  Takes 10-15 min. Let it run. Done when you see "Setup complete!"  │
+ │                                                                         │
+ │  If install.bat is blocked by your office IT policy, use Option B.     │
+ └─────────────────────────────────────────────────────────────────────────┘
+
+ ┌─────────────────────────────────────────────────────────────────────────┐
+ │  OPTION B — Run each command manually in CMD (one by one)              │
+ │             Copy-paste each line below and press Enter after each.     │
+ │                                                                         │
+ │  -- STEP B-1: Upgrade pip --                                           │
+ │    python -m pip install --upgrade pip                                 │
+ │                                                                         │
+ │  -- STEP B-2: Install PyTorch --                                       │
+ │  If the laptop has an NVIDIA GPU:                                       │
+ │    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+ │  If NO NVIDIA GPU (most office laptops — CPU only is fine):            │
+ │    pip install torch torchvision torchaudio                            │
+ │                                                                         │
+ │  -- STEP B-3: Install PyAudio (microphone support) --                  │
+ │    pip install pipwin                                                   │
+ │    pipwin install pyaudio                                               │
+ │  If that fails, try:                                                    │
+ │    pip install pyaudio                                                  │
+ │                                                                         │
+ │  -- STEP B-4: Install main requirements --                             │
+ │    pip install -r requirements.txt                                      │
+ │                                                                         │
+ │  -- STEP B-5: Install extra packages (news, GPU stats, translation) -- │
+ │    pip install feedparser pynvml deep-translator sympy send2trash       │
+ │                                                                         │
+ │  -- STEP B-6: Install Spotify, calendar, encryption, clipboard --      │
+ │    pip install spotipy icalendar cryptography pyperclip                 │
+ │                                                                         │
+ │  -- STEP B-7: Install speed test and QR code --                        │
+ │    pip install speedtest-cli "qrcode[pil]"                             │
+ │                                                                         │
+ │  -- STEP B-8: Install browser automation and document reading --        │
+ │    pip install playwright pymupdf python-docx                           │
+ │                                                                         │
+ │  -- STEP B-9: Install knowledge base and system tray --                │
+ │    pip install chromadb                                                 │
+ │    pip install pystray                                                  │
+ │                                                                         │
+ │  -- STEP B-10: Set up browser for automation --                        │
+ │    python -m playwright install chromium                                │
+ │                                                                         │
+ │  -- STEP B-11: Download offline speech recognition model --            │
+ │    python setup_vosk.py                                                 │
+ │                                                                         │
+ └─────────────────────────────────────────────────────────────────────────┘
+
+ NOTE: If any single package fails, just skip it and continue.
+       Most features have fallbacks. JARVIS will still run.
+       You can always install a missing package later with:
+         pip install <package-name>
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 6 — OPTIONAL: INSTALL OLLAMA  (local AI, zero latency, no internet)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ Skip this if you just want to use Groq (cloud AI, free, works great).
+ Do this if you want JARVIS to work completely offline.
+
+   1. Go to:  https://ollama.com
+   2. Click "Download" → choose Windows
+   3. Run the installer (straightforward, just click Next)
+   4. Open a NEW CMD window and run:
+
+        ollama pull qwen2.5:14b
+
+      ⏱  This downloads ~9GB. Let it run.
+
+   5. After it finishes, close that CMD window.
+
+ From now on, Ollama runs automatically in the background.
+ JARVIS will use it as the primary brain and fall back to Groq if it's off.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ STEP 7 — LAUNCH JARVIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ Go back to your original CMD window (the one in Jarvis-TestBuild) and run
+ ONE of the following — choose whichever you prefer:
+
+ ┌─────────────────────────────────────────────────────────────────────────┐
+ │                                                                         │
+ │  RECOMMENDED — System Tray (runs quietly in background):               │
+ │    python main_tray.py                                                  │
+ │                                                                         │
+ │  IRON MAN HUD — fancy overlay on screen:                               │
+ │    python main_gui.py                                                   │
+ │                                                                         │
+ │  TERMINAL — simple text interface:                                      │
+ │    python main.py                                                       │
+ │                                                                         │
+ └─────────────────────────────────────────────────────────────────────────┘
+
+ ✔  JARVIS will speak:  "Good morning sir, systems online."
+    (or similar greeting depending on time of day)
+
+ Say:  "Jarvis"  to wake him, then speak your command.
+
+ Examples to try first:
+   "Jarvis, what time is it?"
+   "Jarvis, what's the weather?"
+   "Jarvis, tell me a joke"
+   "Jarvis, open Chrome"
+   "Jarvis, take a screenshot"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ TROUBLESHOOTING — common first-run issues
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ ❌  "No module named X"
+     → Run:  pip install X
+     → Then try again.
+
+ ❌  "No AI backend available" or "No API key found"
+     → Open .env and make sure GROQ_API_KEY=gsk_... is set (no spaces).
+
+ ❌  Jarvis can't hear you
+     → Make sure your microphone is set as Default Recording Device in
+       Windows sound settings.
+
+ ❌  No sound / TTS not speaking
+     → Make sure speakers/headphones are connected and not muted.
+     → JARVIS falls back through 3 TTS engines automatically.
+
+ ❌  PyAudio install failed
+     → Run:  pip install pipwin
+             pipwin install pyaudio
+
+ ❌  "Microsoft Visual C++ not found" (rare)
+     → Download:  https://aka.ms/vs/17/release/vc_redist.x64.exe
+     → Install it, then retry.
+
+ ❌  Crash with "DLL load failed" for torch
+     → Your laptop might not support CUDA (no NVIDIA GPU).
+     → Run:  pip install torch torchvision torchaudio
+       (installs CPU-only version — JARVIS will still work, just slower STT)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ QUICK REFERENCE — useful CMD commands
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ Start JARVIS (tray):    python main_tray.py
+ Start JARVIS (HUD):     python main_gui.py
+ Start JARVIS (terminal):python main.py
+
+ Edit settings:          notepad .env
+
+ Reinstall packages:     pip install -r requirements.txt
+
+ Check Python version:   python --version   (needs 3.11 or higher)
+ Check pip:              pip --version
+
+ Stop JARVIS:            Ctrl+C  (in terminal)
+                         Right-click tray icon → Exit  (in tray mode)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ MINIMUM REQUIREMENTS CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  [✓] Windows 10 or 11
+  [✓] Python 3.11.x installed  (already on your laptop)
+  [✓] Microphone connected
+  [✓] Speakers / headphones connected
+  [✓] Internet connection  (for Groq AI, weather, news)
+  [✓] GROQ_API_KEY set in .env  (free at console.groq.com)
+
+  Optional but makes JARVIS better:
+  [ ] NVIDIA GPU (faster speech recognition)
+  [ ] Ollama + qwen2.5:14b (offline AI, no internet needed for brain)
+  [ ] Gmail App Password (email features)
+  [ ] Spotify Developer keys (music control)
+  [ ] Google Calendar ICS URL (calendar features)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  That's it. JARVIS is ready. See JARVIS_USER_MANUAL.txt for all 155+ commands.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

@@ -1,0 +1,660 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              J.A.R.V.I.S. — COMPLETE USER MANUAL                           ║
+║         Just A Rather Very Intelligent System — Windows AI Assistant        ║
+║                                                                              ║
+║  Entry Points:                                                               ║
+║    python main.py          → Terminal mode (text only)                       ║
+║    python main_gui.py      → Iron Man HUD (full visual)                      ║
+║    python main_tray.py     → System tray (runs in background)                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  HOW TO TALK TO JARVIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Wake word  : Say "Jarvis" → he enters listening mode, then speak your command.
+  Text input : In GUI mode, type directly in the input bar and press Enter.
+  Mute       : System tray → Right-click icon → Mute / Unmute.
+  Status     : Tray icon shows: Standby / Listening / Muted at all times.
+
+  JARVIS routes commands through Ollama (local) → Groq (cloud) → OpenAI,
+  whichever is available. No cloud key needed if Ollama is running.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. WEB & INFORMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Web Search (AI-powered)
+    "Search for the latest iPhone 16 reviews"
+    "What is quantum entanglement?"
+    "Search news about the Mars mission"
+
+  News Headlines (live RSS feeds)
+    Categories: top, world, finance, technology, politics, military,
+                markets, science, health, sports, wars, crypto
+    "Give me the top 10 headlines"
+    "What's happening in tech today?"
+    "Latest crypto news"
+    "Military news"
+
+  Wikipedia
+    "Tell me about the Roman Empire"
+    "Wikipedia summary of Nikola Tesla"
+
+  Weather
+    "What's the weather like?"
+    "Weather in Tokyo"
+    "Is it going to rain in London?"
+
+  World Time
+    "What time is it in Dubai?"
+    "Current time in New York"
+    "What's the time in Tokyo?"
+
+  Dictionary
+    "Define the word ephemeral"
+    "What does serendipity mean?"
+
+  Translation (100+ languages, no API key)
+    "Translate hello to French"
+    "How do you say thank you in Japanese?"
+    "Translate this to Spanish: I need help"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  2. SYSTEM CONTROL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Power Management
+    "Lock my computer"
+    "Shut down in 5 minutes"
+    "Restart in 30 seconds"
+    "Cancel the shutdown"
+    "Put the computer to sleep"
+    "Hibernate"
+
+  Volume
+    "Set volume to 50"
+    "Volume up"
+    "Volume down"
+    "Mute"  / "Unmute"
+
+  Brightness
+    "Set brightness to 80"
+    "What's my current brightness?"
+
+  Wi-Fi & Bluetooth
+    "Turn off Wi-Fi"
+    "Turn on Bluetooth"
+    "Wi-Fi status"
+
+  Applications
+    "Open Chrome"
+    "Open Spotify"
+    "Open Notepad"
+    "Open Discord"
+    "Open calculator"
+    "Close Chrome"
+    "What apps are running?"
+
+  Folders & Files
+    "Open my Downloads folder"
+    "Open Documents"
+    "List my Desktop files"
+    "Find my CV.pdf"
+    "Find all PDF files"
+    "Read the file C:\Users\Me\notes.txt"
+    "Search inside my Python files for the word 'import'"
+    "Open budget.xlsx"
+
+  Processes
+    "What's using the most CPU?"
+    "Show top memory hogs"
+    "Kill process chrome"
+    "Force kill PID 4321"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  3. MEDIA & SPOTIFY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Spotify Control (requires SPOTIFY_* keys in .env)
+    "Play Bohemian Rhapsody"
+    "Play The Weeknd"
+    "Play a chill beats playlist"
+    "Pause"
+    "Next song"
+    "Previous track"
+    "What's playing?"
+    "Queue Blinding Lights"
+    "Resume"
+
+  System Media (any active media player)
+    "Play / Pause"
+    "Next track"
+    "Previous track"
+    "Stop"
+
+  Screenshots
+    "Take a screenshot"
+    "Screenshot my screen"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  4. REMINDERS, TIMERS & ALARMS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  One-time Reminders (spoken aloud when triggered)
+    "Remind me to drink water in 30 minutes"
+    "Remind me about the meeting at 3 PM"
+    "Set a reminder for team call at 5:30 PM"
+    "What reminders do I have?"
+    "Cancel the water reminder"
+
+  Countdown Timers (spoken aloud when done)
+    "Set a 20-minute timer"
+    "Set a 5 minute pizza timer"
+
+  Repeating Alarms (survive app restarts)
+    "Set an alarm for 7:30 AM daily"
+    "Set a weekday alarm for 8:00 AM called Work"
+    "Set an alarm for Monday and Wednesday at 6 PM"
+    "List my alarms"
+    "Cancel alarm 1"
+    "Cancel the work alarm"
+
+  Countdown to Date
+    "How many days till Christmas?"
+    "How long until New Year?"
+    "Days until June 15"
+    "Countdown to 25 December 2026"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  5. NOTES & MEMORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Personal Notes
+    "Take a note: Project Ideas — Build a habit tracker app"
+    "Save a note called Shopping List: milk, eggs, bread"
+    "Read my notes"
+    "Read my shopping list note"
+    "Delete the project ideas note"
+
+  Long-term Memory (persists across sessions)
+    "Remember that my name is Alex"
+    "Remember that I prefer dark mode"
+    "Remember my gym schedule is Monday, Wednesday, Friday"
+    "What do you remember about me?"
+
+  Conversation Export
+    "Save our conversation"
+    "Export this chat to a file"
+
+  Timetable / Schedule Builder
+    "Create a study schedule for the week"
+    → Jarvis generates and saves a structured timetable on your Desktop.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  6. PRODUCTIVITY & FOCUS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Pomodoro Timer (work/break cycles with voice alerts)
+    "Start a Pomodoro session"
+    "Start Pomodoro with 45 minute work and 10 minute breaks"
+    "Pomodoro status"
+    "Stop Pomodoro"
+    (Default: 25 min work + 5 min break × 4 cycles)
+
+  Focus Mode (distraction monitoring)
+    "Start focus mode, I'm studying"
+    "Activate focus mode for the physics assignment"
+    "Is focus mode on?"
+    "Stop focus mode"
+    → Monitors running apps. If YouTube, Netflix, games, social media
+      detected for 10+ minutes, Jarvis speaks a reminder.
+
+  Daily Briefing (weather + news + calendar + reminders in one)
+    "Morning briefing"
+    "What's on today?"
+    "Give me an overview"
+    "Daily briefing for London"
+
+  Auto Briefing (speak automatically every morning)
+    "Schedule my briefing at 8 AM"
+    → Set DAILY_BRIEFING_TIME=08:00 in .env to persist across restarts.
+
+  Calendar Events (ICS — Google/Outlook/Apple)
+    "What's on today?"
+    "Show me this week's events"
+    → Set CALENDAR_ICS_URL in .env with your calendar's private ICS link.
+
+  Dictation (types at cursor position)
+    "Type this: Dear sir, I hope this finds you well"
+    "Dictate: The quick brown fox"
+    → Works in any application with a text field.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  7. CLIPBOARD
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  (Clipboard history auto-tracks last 50 copied items in background)
+    "What's in my clipboard?"
+    "Show clipboard history"
+    "Show last 20 clipboard items"
+    "Search clipboard for email"
+    "Clear clipboard history"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  8. EMAIL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  (Requires EMAIL_ADDRESS, EMAIL_APP_PASSWORD, EMAIL_IMAP_SERVER in .env)
+  (Uses Gmail App Password or equivalent — not your main account password)
+
+  Reading
+    "Check my emails"
+    "Read my last 5 emails"
+    "How many unread emails do I have?"
+
+  Sending
+    "Send an email to john@example.com about the meeting tomorrow"
+    "Email sarah@work.com: Subject: Update, Body: The project is on track"
+    "Reply to boss@company.com re: Schedule — I'll be there at 10 AM"
+
+  Drafting (preview before sending)
+    "Draft an email to mike@gmail.com with subject Invoice and body Here is
+     the invoice for this month"
+    → Jarvis previews the draft. Say "send it" or "confirm send" to dispatch.
+
+  Status Check
+    "Is email configured?"
+    "Email status"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  9. MESSAGING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  WhatsApp
+    "Send a WhatsApp to +919876543210: I'll be late"
+    "WhatsApp +447700900123 saying: Meeting confirmed for 3 PM"
+    → Opens web.whatsapp.com and auto-fills the message.
+
+  Desktop Notifications
+    "Send a notification: Don't forget to call mum"
+    "Notify me: Server build complete"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  10. FINANCE & MARKETS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Stocks
+    "What's Apple's stock price?"
+    "Tesla stock"
+    "MSFT share price"
+
+  Crypto
+    "Bitcoin price"
+    "What's Ethereum at?"
+    "Solana price"
+
+  Markets Overview
+    "Market summary"
+    "How's the stock market today?"
+    → Shows S&P 500, Dow Jones, NASDAQ, FTSE 100
+
+  Currency Conversion (real-time ECB rates)
+    "Convert 500 dollars to euros"
+    "How much is 1000 rupees in pounds?"
+    "Convert 250 GBP to USD"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  11. NETWORK TOOLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    "Ping google.com"
+    "Check if port 443 is open on cloudflare.com"
+    "DNS lookup for github.com"
+    "What's my IP address?"
+    "Run a speed test"
+    "What's my public IP and ISP?"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  12. MATHS & CALCULATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Calculator (arithmetic, algebra, calculus, symbolic)
+    "What's 452 times 87?"
+    "Calculate 2 to the power of 32"
+    "Solve x squared minus 4 equals 0"
+    "Derivative of x cubed"
+    "Integral of sin x"
+    "Factor x squared minus 1"
+
+  Unit Conversion
+    "Convert 10 kilometres to miles"
+    "100 celsius to fahrenheit"
+    "Convert 5 kilograms to pounds"
+    "How many megabytes in a gigabyte?"
+
+  Randomiser
+    "Random number between 1 and 1000"
+    "Flip a coin"
+    "Roll a dice"
+    "Roll 3 dice"
+    "Roll a d20"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  13. AI SCREEN VISION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  (Requires OLLAMA_VISION_MODEL in .env — llava:13b recommended)
+  JARVIS uses AI to actually see and read your screen in real time.
+
+    "What am I looking at?"
+    "Describe my screen"
+    "What does the active window say?"
+    "Read all the text on my screen"
+    "Summarise the article I have open"
+    "What's in the top-left corner of my screen?"
+    "Is there an error message on screen?"
+
+  Note: Uses Ollama vision model locally — no data leaves your machine.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  14. BROWSER AUTOMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  (Uses Playwright — headless Chromium controlled by JARVIS)
+
+  Navigation
+    "Open youtube.com"
+    "Go to reddit.com/r/technology"
+    "Go back"
+    "Go forward"
+
+  Searching
+    "Search Google for best Python tutorials"
+    "Search YouTube for lofi music"
+    "Search Amazon for mechanical keyboard"
+    "Search GitHub for React UI components"
+    "Search DuckDuckGo for privacy tools"
+
+  Interaction
+    "Click the Login button on the page"
+    "Type hello into the search field"
+    "Scroll down"
+    "Scroll up 5 times"
+
+  Reading
+    "What does the page say?"
+    "Get the page title"
+    "What's the URL?"
+    "Find the price on this page"
+    "Screenshot this page"
+
+    "Close the browser"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  15. PERSONAL KNOWLEDGE BASE (RAG)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Add your own documents (PDF, DOCX, TXT, Markdown, CSV) and ask JARVIS
+  questions about them — powered by local ChromaDB vector search.
+
+    "Add document C:\Documents\contract.pdf to my knowledge base"
+    "Ingest C:\Books\physics_textbook.pdf as Physics Book"
+    "What documents do I have?"
+    "Summarise my contract.pdf"
+    "What does my lease agreement say about pets?"
+    "According to my notes, what is the project deadline?"
+    "Remove the physics book from my knowledge base"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  16. CODE RUNNER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Run code on demand — Python, PowerShell, Node.js, or any script file.
+
+    "Run this Python code: print('Hello World')"
+    "Execute C:\scripts\backup.py"
+    "Run the PowerShell command: Get-Process | Sort CPU -Descending"
+    "Run this JavaScript: console.log(2 ** 10)"
+    "Run the script C:\automation\deploy.bat"
+    "Evaluate 2 ** 32"
+    "Check if this code has syntax errors: for i in range(10) print(i)"
+    "What Python packages are installed?"
+    "Install the requests package"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  17. MEETING TRANSCRIPTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Real-time microphone transcription using faster-whisper (local, private).
+
+    "Start transcribing the meeting"
+    "Start transcription for the standup"
+    "Start transcribing — label it interview"
+    "Is transcription running?"
+    "Get the last 10 minutes of transcript"
+    "Search the transcript for action items"
+    "Summarise the meeting"
+    "Stop transcribing"
+
+  Transcripts are saved automatically as timestamped text files.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  18. ENCRYPTED VAULT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Store sensitive information (passwords, keys, PINs) encrypted on disk.
+  Vault is locked by default on every start.
+
+    "Unlock the vault — password: MyMasterPass"
+    "Add to vault: GitHub password = gh_abc123token"
+    "Get my GitHub password from the vault"
+    "List what's in my vault"
+    "Lock the vault"
+
+  Data is AES-encrypted. The master password never leaves your machine.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  19. SYSTEM DIAGNOSTICS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    "How is my PC?"
+    "Run diagnostics"
+    "Quick health check"
+    "System info"
+    "What's my CPU and RAM usage?"
+    "What startup programs do I have?"
+    "How long has Chrome been running?"
+    "Check system alerts"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  20. UTILITY & DEVELOPER TOOLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Password Generator
+    "Generate a secure password"
+    "Generate a 24-character password"
+    "Generate a password without symbols"
+    → Copied to clipboard automatically.
+
+  QR Code Generator
+    "Generate a QR code for https://github.com"
+    "QR code for my WiFi password"
+    → Saved as PNG on your Desktop.
+
+  Hashing & Encoding
+    "Hash the text hello world with SHA256"
+    "MD5 hash of mypassword"
+    "Encode hello to Base64"
+    "Decode SGVsbG8= from Base64"
+
+  UUID
+    "Generate a UUID"
+    → Copied to clipboard automatically.
+
+  Text Transformer
+    "Convert 'hello world' to uppercase"
+    "Make this snake_case: My Variable Name"
+    "camelCase: get user profile"
+    "Reverse the text: racecar"
+
+  Open URL
+    "Open https://chatgpt.com"
+    "Go to github.com"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  21. PROACTIVE MONITORING (runs silently in background)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  JARVIS monitors your system automatically and alerts you by voice:
+
+  • CPU alert      : CPU stays above 85% for 60+ seconds
+  • RAM alert      : RAM above 90%
+  • Battery alert  : Below 20% and not charging
+  • Low battery    : Below 10%
+  • Disk alert     : Drive more than 90% full
+  • GPU alert      : Temperature above 80°C (requires NVIDIA GPU)
+  • Time greeting  : Good morning (7–9 AM) / afternoon (12–14) / evening (18–20)
+  • Weather alerts : Severe conditions (storm, fog, snow, hurricane, etc.)
+                     Auto-checked every hour. Morning briefing 7–10 AM.
+                     Extreme temperatures: ≥35°C or ≤-5°C
+
+  No commands needed — these speak automatically.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  22. SELF-LEARNING & BEHAVIOUR ENGINE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  JARVIS records every tool it uses and learns your usage patterns over time.
+
+    "Show my usage report"
+    "What have I been using you for most?"
+    "Give me behaviour insights"
+    → Shows your most-used tools, peak usage hours, and patterns.
+
+  This data is stored locally (never sent anywhere).
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CONFIGURATION (.env file — copy from .env.example)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  MINIMUM REQUIRED (to run):
+    GROQ_API_KEY=gsk_...          ← Free at console.groq.com
+    (or run Ollama locally — no key needed at all)
+
+  OPTIONAL BUT RECOMMENDED:
+    EMAIL_ADDRESS=you@gmail.com
+    EMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx   ← Gmail App Password (not main password)
+    EMAIL_IMAP_SERVER=imap.gmail.com
+
+    SPOTIFY_CLIENT_ID=...         ← From developer.spotify.com
+    SPOTIFY_CLIENT_SECRET=...
+    SPOTIFY_REDIRECT_URI=http://localhost:8888/callback
+
+    CALENDAR_ICS_URL=https://...  ← Private ICS link from Google/Outlook/Apple Calendar
+    DAILY_BRIEFING_TIME=08:00     ← Auto morning briefing time (HH:MM)
+    OLLAMA_VISION_MODEL=llava:13b ← Vision model for screen analysis
+    PORCUPINE_ACCESS_KEY=...      ← From picovoice.ai — for fast wake word detection
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  AI BRAIN HIERARCHY (automatic fallback chain)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Ollama (local)        → qwen2.5:14b — fully offline, fastest, private
+  2. Groq (cloud, free)   → llama-3.3-70b-versatile — free tier, very fast
+  3. OpenAI (cloud, paid) → gpt-4o-mini — fallback if Groq unavailable
+
+  JARVIS automatically picks the best available engine.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  VOICE SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Wake Word Detection (3-tier fallback):
+    1. Porcupine (PORCUPINE_ACCESS_KEY)  — GPU-accelerated, most accurate
+    2. Vosk (local)                      — offline fallback
+    3. Google STT                        — online fallback
+
+  Speech-to-Text:
+    faster-whisper large-v3 (CUDA GPU)  → Vosk (CPU) → OpenAI Whisper
+
+  Text-to-Speech:
+    Kokoro TTS bm_george (British male, GPU) → Edge TTS en-GB-RyanNeural → pyttsx3
+
+  All voice processing runs locally on your GPU (RTX 5070).
+  No voice data is sent to any server unless Ollama is unavailable.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  TIPS FOR BEST RESULTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  • Speak naturally — JARVIS understands full sentences, not just keywords.
+  • Chain requests: "Play Spotify, set volume to 60, and remind me at 8 PM"
+  • JARVIS confirms destructive actions (shutdown, kill process) before executing.
+  • If a tool fails, JARVIS will tell you why and suggest an alternative.
+  • Start Ollama before launching for fully offline operation:
+      ollama serve
+  • The more you use JARVIS, the better the behaviour insights become.
+  • For vision features, run: ollama pull llava:13b
+  • For the fastest wake word, get a free key at picovoice.ai
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  QUICK CAPABILITY COUNT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Web & Info            : 10 tools  (search, news, weather, wiki, time, translate)
+  System Control        : 22 tools  (power, volume, brightness, WiFi, BT, apps, files)
+  Media & Spotify       : 10 tools  (play, pause, skip, queue, now playing)
+  Reminders/Timers      : 8  tools  (reminders, timers, alarms, countdowns)
+  Notes & Memory        : 6  tools  (notes, memory, export, timetable)
+  Productivity          : 10 tools  (pomodoro, focus, briefing, calendar, dictation)
+  Clipboard             : 4  tools  (get, history, search, clear)
+  Email                 : 6  tools  (read, count, send, reply, draft, status)
+  Messaging             : 2  tools  (WhatsApp, desktop notifications)
+  Finance               : 4  tools  (stocks, crypto, currency, market summary)
+  Network               : 5  tools  (ping, IP, port check, DNS, speed test)
+  Maths                 : 6  tools  (calculate, convert units, randomiser)
+  Screen Vision         : 4  tools  (analyse, active window, OCR, region)
+  Browser Automation    : 13 tools  (open, search, click, type, scroll, read, etc.)
+  Knowledge Base (RAG)  : 5  tools  (ingest, query, summarise, list, remove)
+  Code Runner           : 9  tools  (Python, PowerShell, Node, script, eval, pip)
+  Transcription         : 6  tools  (start, stop, get, search, status, summarise)
+  Vault                 : 5  tools  (unlock, get, add, list, lock)
+  Diagnostics           : 6  tools  (full check, quick health, uptime, startup, processes)
+  Utilities             : 12 tools  (password, QR, hash, base64, UUID, text transform)
+  Self-Learning         : 2  tools  (usage report, insights)
+  ─────────────────────────────────
+  TOTAL                 : 155+ tools across 22 capability domains
+
+══════════════════════════════════════════════════════════════════════════════
+  J.A.R.V.I.S. — All systems operational.
+══════════════════════════════════════════════════════════════════════════════

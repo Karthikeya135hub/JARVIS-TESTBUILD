@@ -1,0 +1,104 @@
+# ══════════════════════════════════════════════════════════════════════
+#  J.A.R.V.I.S.  GPU Elite Edition  v3.0  —  requirements.txt
+# ══════════════════════════════════════════════════════════════════════
+
+# ── Core AI ───────────────────────────────────────────────────────────────────
+openai>=1.30.0
+
+# ── GPU Speech-to-Text (faster-whisper) ───────────────────────────────────────
+faster-whisper>=1.0.3          # GPU-accelerated Whisper (CUDA) — primary STT
+vosk>=0.3.45                   # offline CPU fallback STT
+SpeechRecognition>=3.10.4
+
+# ── GPU TTS (Kokoro) ──────────────────────────────────────────────────────────
+kokoro>=0.9.4                  # local GPU neural TTS — human-quality voice
+soundfile>=0.12.1              # audio file I/O for Kokoro output
+# torch installed via PyTorch CUDA wheel — see install.bat
+
+# ── Edge TTS fallback ─────────────────────────────────────────────────────────
+edge-tts>=6.1.9                # Microsoft neural voice (cloud fallback)
+
+# ── Audio Pipeline ────────────────────────────────────────────────────────────
+pyaudio>=0.2.14                # microphone + speaker streams
+webrtcvad-wheels>=2.0.10       # WebRTC Voice Activity Detection
+numpy>=1.24.0
+pygame>=2.5.0                  # audio playback engine
+pyttsx3>=2.90                  # offline TTS last-resort fallback
+
+# ── System Control ────────────────────────────────────────────────────────────
+pyautogui>=0.9.54
+Pillow>=10.0.0
+psutil>=5.9.8
+screen-brightness-control>=0.23.0
+pycaw>=20181226
+comtypes>=1.4.6
+
+# ── Web & Messaging ───────────────────────────────────────────────────────────
+duckduckgo-search>=6.1.0
+pywhatkit>=5.4
+win10toast>=0.9
+
+# ── News ──────────────────────────────────────────────────────────────────────
+feedparser>=6.0.8             # RSS/Atom feed parser for news plugin
+
+# ── GPU Monitoring ────────────────────────────────────────────────────────────
+pynvml>=11.5.0                # NVIDIA GPU metrics (temp, load, VRAM)
+
+# ── Translation ───────────────────────────────────────────────────────────────────
+deep-translator>=1.11.4       # free translation, no API key (Google backend)
+
+# ── Math / Calculator ───────────────────────────────────────────────────────────
+sympy>=1.13.0                 # symbolic math (solve, diff, integrate, factor)
+
+# ── File Management ────────────────────────────────────────────────────────────
+send2trash>=1.8.3              # safe delete to Recycle Bin
+
+# ── Email ──────────────────────────────────────────────────────────────────────
+# (uses Python stdlib imaplib — no extra package needed)
+
+# ── Spotify ────────────────────────────────────────────────────────────────────
+spotipy>=2.23.0               # Spotify Web API — search, play, queue (Premium required for playback)
+
+# ── Calendar ───────────────────────────────────────────────────────────────────
+icalendar>=5.0.13             # parse ICS calendar files (Google/Outlook/Apple)
+
+# ── Encrypted Vault ────────────────────────────────────────────────────────────
+cryptography>=42.0.0          # Fernet AES encryption + PBKDF2 key derivation for secret vault
+
+# ── Dictation / Clipboard ──────────────────────────────────────────────────────
+pyperclip>=1.8.2              # clipboard read/write for reliable Unicode dictation
+
+# ── Finance (all free, no API keys) ─────────────────────────────────────────────
+# (uses requests — already listed above)
+
+# ── Network tools ─────────────────────────────────────────────────────────────────
+speedtest-cli>=2.1.3          # internet speed test (optional — falls back to manual)
+
+# ── System extras ─────────────────────────────────────────────────────────────────
+qrcode[pil]>=7.4.2            # QR code generator (Pillow already listed above)
+
+# ── Screen Vision (AI sees the screen) ────────────────────────────────────────
+# Pillow already listed above (ImageGrab)
+# Optional: pywin32 for active window crop: pip install pywin32
+# Vision model: pull  ollama pull llava:13b  OR add GROQ_API_KEY (free)
+
+# ── Browser Automation ────────────────────────────────────────────────────────
+playwright>=1.44.0         # Chromium browser automation. After install run: python -m playwright install chromium
+
+# ── Knowledge Base / RAG ─────────────────────────────────────────────────────
+pymupdf>=1.24.0            # Fast PDF text extraction (PyMuPDF / fitz)
+python-docx>=1.1.0         # DOCX document reading
+chromadb>=0.5.0            # Vector database for semantic search (optional, graceful fallback)
+# pdfminer.six>=20221105   # Alternative PDF fallback — install if pymupdf unavailable
+
+# ── System Tray ─────────────────────────────────────────────────────────────────
+pystray>=0.19.5               # Windows system tray icon (main_tray.py)
+# Pillow already listed above
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.1
+colorama>=0.4.6
+requests>=2.31.0
+
+# ── GUI / HUD ─────────────────────────────────────────────────────────────────
+PyQt6>=6.6.0               # Iron Man-style HUD overlay (main_gui.py)
